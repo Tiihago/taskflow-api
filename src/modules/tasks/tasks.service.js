@@ -10,8 +10,14 @@ function createTasksService(tasksRepository) {
   }
 
   return {
-    create(userId, data) {
-      return tasksRepository.create(userId, data);
+    async create(userId, data) {
+      try {
+        return await tasksRepository.create(userId, data);
+      } catch (err) {
+        // 23503 = chave estrangeira: o token é válido, mas o usuário não existe mais.
+        if (err.code === '23503') throw new AppError('Token inválido ou expirado', 401);
+        throw err;
+      }
     },
 
     async list(userId, { status, page, limit }) {

@@ -15,7 +15,10 @@ function createPostgresPool(connectionString) {
   const { Pool, types } = require('pg');
   // Retorna colunas DATE como texto (AAAA-MM-DD) para evitar problemas de fuso horário.
   types.setTypeParser(1082, (value) => value);
-  return new Pool({ connectionString });
+  const pool = new Pool({ connectionString });
+  // Sem este listener, uma conexão ociosa que cai derruba o processo inteiro.
+  pool.on('error', (err) => console.error('Conexão ociosa com o banco caiu:', err));
+  return pool;
 }
 
 async function createDatabase({ memory = false, connectionString } = {}) {
@@ -24,4 +27,4 @@ async function createDatabase({ memory = false, connectionString } = {}) {
   return pool;
 }
 
-module.exports = { createDatabase };
+module.exports = { createDatabase, createPostgresPool };

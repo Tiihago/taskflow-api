@@ -31,8 +31,14 @@ const listTasksSchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
+const MAX_INTEGER = 2147483647; // limite da coluna SERIAL no PostgreSQL
+
 const idParamSchema = z.object({
-  id: z.coerce.number({ message: 'ID inválido' }).int('ID inválido').positive('ID inválido'),
+  id: z.coerce
+    .number({ message: 'ID inválido' })
+    .int('ID inválido')
+    .positive('ID inválido')
+    .max(MAX_INTEGER, 'ID inválido'),
 });
 
 module.exports = { createTaskSchema, updateTaskSchema, listTasksSchema, idParamSchema };

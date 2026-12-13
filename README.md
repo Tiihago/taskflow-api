@@ -20,8 +20,9 @@
 - Cada usuário só enxerga e altera **as próprias tarefas**
 - Listagem com **paginação** e **filtro por status** (`pending`, `in_progress`, `done`)
 - Validação de dados com **Zod** e mensagens de erro claras
-- Tratamento centralizado de erros e códigos HTTP corretos (400, 401, 404, 409)
-- **17 testes automatizados** (Jest + Supertest) rodando no **GitHub Actions**
+- Tratamento centralizado de erros e códigos HTTP corretos (400, 401, 404, 409, 413, 429)
+- **Limite de tentativas de login** por IP, contra ataques de força bruta
+- **24 testes automatizados** (Jest + Supertest) rodando no **GitHub Actions**
 - **Docker Compose** com PostgreSQL para subir tudo com um comando
 
 ## 🛠️ Tecnologias | Tech stack

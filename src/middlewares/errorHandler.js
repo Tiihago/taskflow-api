@@ -17,6 +17,12 @@ function errorHandler(err, req, res, next) {
     return res.status(400).json({ error: 'JSON inválido no corpo da requisição' });
   }
 
+  // Outros erros do Express causados pelo cliente (ex.: corpo grande demais, URL inválida)
+  if (err.status >= 400 && err.status < 500) {
+    const error = err.status === 413 ? 'Corpo da requisição grande demais' : 'Requisição inválida';
+    return res.status(err.status).json({ error });
+  }
+
   console.error(err);
   return res.status(500).json({ error: 'Erro interno do servidor' });
 }
